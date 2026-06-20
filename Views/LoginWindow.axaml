@@ -1,0 +1,97 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:KutuphaneApp.ViewModels"
+        x:Class="KutuphaneApp.Views.LoginWindow"
+        x:DataType="vm:LoginViewModel"
+        Title="Kutuphane - Giris"
+        Width="440" Height="560"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        Background="#1A0E08">
+
+    <Grid>
+        <!-- Arka plan desen -->
+        <Border Background="#1A0E08"/>
+
+        <!-- Kart -->
+        <Border HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Width="340"
+                CornerRadius="16"
+                ClipToBounds="True"
+                BoxShadow="0 8 40 4 #CC000000">
+            <StackPanel>
+
+                <!-- Üst kahverengi bölüm -->
+                <Border Background="#4E342E" Padding="32,36,32,28">
+                    <StackPanel Spacing="8" HorizontalAlignment="Center">
+                        <Border Background="#6D4C41" CornerRadius="50" Width="72" Height="72"
+                                HorizontalAlignment="Center">
+                            <TextBlock Text="&#128218;" FontSize="36"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Kutuphane" FontSize="22" FontWeight="Bold"
+                                   Foreground="White" HorizontalAlignment="Center"
+                                   Margin="0,4,0,0"/>
+                        <TextBlock Text="Yonetim Sistemi" FontSize="12"
+                                   Foreground="#BCAAA4" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Alt beyaz bölüm -->
+                <Border Background="#FAFAFA" Padding="32,28,32,32">
+                    <StackPanel Spacing="16">
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="TC Kimlik No" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="#5D4037"/>
+                            <TextBox Text="{Binding Tc}"
+                                     PlaceholderText="11 haneli TC kimlik no"
+                                     Background="White"
+                                     BorderBrush="#D7CCC8"
+                                     BorderThickness="1"
+                                     CornerRadius="8"
+                                     Padding="12,10"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Sifre" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="#5D4037"/>
+                            <TextBox Text="{Binding Password}"
+                                     PlaceholderText="Sifrenizi girin"
+                                     PasswordChar="*"
+                                     Background="White"
+                                     BorderBrush="#D7CCC8"
+                                     BorderThickness="1"
+                                     CornerRadius="8"
+                                     Padding="12,10"/>
+                        </StackPanel>
+
+                        <!-- Hata mesajı -->
+                        <Border Background="#FFEBEE" CornerRadius="6" Padding="10,8"
+                                IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                            <TextBlock Text="{Binding ErrorMessage}"
+                                       Foreground="#C62828"
+                                       FontSize="12"
+                                       HorizontalAlignment="Center"/>
+                        </Border>
+
+                        <Button Content="Giris Yap"
+                                Command="{Binding LoginCommand}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Background="#5D4037"
+                                Foreground="White"
+                                Padding="0,13"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                CornerRadius="8"
+                                Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

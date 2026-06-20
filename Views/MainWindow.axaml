@@ -1,0 +1,47 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:KutuphaneApp.ViewModels"
+        x:Class="KutuphaneApp.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Kutuphane Yonetim Sistemi"
+        Width="1200" Height="720"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFF8E1">
+
+    <Grid ColumnDefinitions="220,*">
+
+        <!-- SIDEBAR -->
+        <Border Grid.Column="0" Background="#3E2723">
+            <DockPanel>
+                <!-- Header -->
+                <Border DockPanel.Dock="Top" Background="#4E342E" Padding="0,28,0,24">
+                    <StackPanel HorizontalAlignment="Center" Spacing="6">
+                        <TextBlock Text="&#128218;" FontSize="36" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Kutuphane" FontSize="17" FontWeight="Bold"
+                                   Foreground="White" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Yonetim Sistemi" FontSize="11"
+                                   Foreground="#BCAAA4" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Nav Buttons -->
+                <StackPanel DockPanel.Dock="Top" Margin="0,16,0,0" Spacing="2">
+                    <Button Content="  Kitaplar" Classes="navBtn"
+                            Command="{Binding NavigateToProductsCommand}"/>
+                    <Button Content="  Uyeler" Classes="navBtn"
+                            Command="{Binding NavigateToUsersCommand}"/>
+                    <Button Content="  Kategoriler" Classes="navBtn"
+                            Command="{Binding NavigateToCategoriesCommand}"/>
+                    <Button Content="  Stok" Classes="navBtn"
+                            Command="{Binding NavigateToStocksCommand}"/>
+                    <Button Content="  Odunc Kayitlari" Classes="navBtn"
+                            Command="{Binding NavigateToBorrowRecordsCommand}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- CONTENT -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}"/>
+
+    </Grid>
+</Window>

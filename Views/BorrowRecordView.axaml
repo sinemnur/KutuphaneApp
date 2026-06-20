@@ -1,0 +1,84 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:KutuphaneApp.ViewModels"
+             x:Class="KutuphaneApp.Views.BorrowRecordView"
+             x:DataType="vm:BorrowRecordViewModel"
+             x:CompileBindings="False"
+             Background="#E8D9C8">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4E342E" Padding="28,18">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <TextBlock Text="&#128203;" FontSize="24" VerticalAlignment="Center"/>
+                <StackPanel>
+                    <TextBlock Text="Odunc Kayitlari" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="Odunc islemlerini ekle, duzenle veya sil" FontSize="11" Foreground="#BCAAA4"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- DataGrid -->
+        <Border Grid.Row="1" Margin="16,12,16,0"
+                CornerRadius="10" ClipToBounds="True"
+                Background="#F5EDE0"
+                BoxShadow="0 2 8 0 #22000000">
+            <DataGrid ItemsSource="{Binding BorrowRecords}"
+                      SelectedItem="{Binding SelectedBorrowRecord}"
+                      IsReadOnly="True"
+                      GridLinesVisibility="Horizontal"
+                      Background="#F5EDE0"
+                      CanUserResizeColumns="True"
+                      BorderThickness="0">
+                <DataGrid.Styles>
+                    <Style Selector="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#6D4C41"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Padding" Value="12,10"/>
+                        <Setter Property="FontSize" Value="12"/>
+                    </Style>
+                    <Style Selector="DataGridCell">
+                        <Setter Property="Padding" Value="12,8"/>
+                        <Setter Property="FontSize" Value="13"/>
+                    </Style>
+                </DataGrid.Styles>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID"            Binding="{Binding Id}"        Width="55"/>
+                    <DataGridTextColumn Header="Uye ID"        Binding="{Binding UserId}"    Width="90"/>
+                    <DataGridTextColumn Header="Kitap ID"      Binding="{Binding ProductId}" Width="90"/>
+                    <DataGridTextColumn Header="Alinma Tarihi" Binding="{Binding BorrowDate, StringFormat=\{0:dd.MM.yyyy\}}" Width="*"/>
+                    <DataGridTextColumn Header="Iade Tarihi"   Binding="{Binding ReturnDate, StringFormat=\{0:dd.MM.yyyy\}}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Form -->
+        <Border Grid.Row="2" Background="#F5EDE0" Margin="16,10,16,16"
+                CornerRadius="10" Padding="20,16"
+                BoxShadow="0 2 8 0 #22000000">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Odunc Bilgileri" FontSize="13" FontWeight="SemiBold"
+                           Foreground="#4E342E"/>
+                <Grid ColumnDefinitions="*,*,*,*,Auto">
+                    <TextBox Grid.Column="0" PlaceholderText="Uye ID"
+                             Text="{Binding UserId}" Margin="0,0,8,0" CornerRadius="6"/>
+                    <TextBox Grid.Column="1" PlaceholderText="Kitap ID"
+                             Text="{Binding ProductId}" Margin="0,0,8,0" CornerRadius="6"/>
+                    <TextBox Grid.Column="2" PlaceholderText="Alinma Tarihi (yyyy-MM-dd)"
+                             Text="{Binding BorrowDate}" Margin="0,0,8,0" CornerRadius="6"/>
+                    <TextBox Grid.Column="3" PlaceholderText="Iade Tarihi (opsiyonel)"
+                             Text="{Binding ReturnDate}" Margin="0,0,8,0" CornerRadius="6"/>
+                    <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6">
+                        <Button Content="Ekle"     Classes="addBtn"    Command="{Binding AddBorrowRecordCommand}"/>
+                        <Button Content="Guncelle" Classes="editBtn"   Command="{Binding UpdateBorrowRecordCommand}"/>
+                        <Button Content="Sil"      Classes="deleteBtn" Command="{Binding DeleteBorrowRecordCommand}"/>
+                        <Button Content="Temizle"  Classes="clearBtn"  Command="{Binding ClearFormCommand}"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</UserControl>
